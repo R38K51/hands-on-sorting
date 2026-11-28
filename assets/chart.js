@@ -116,7 +116,7 @@
         return;
       }
       if (row.rowLabel && ri > 0) svg.appendChild(el("text", { x: 0, y: d.labelY, "class": "hos-rowlabel" }, M[row.rowLabel]));
-      if (row.rowLabel && ri === 0) svg.appendChild(el("text", { x: 0, y: 10, "class": "hos-rowlabel" }, M[row.rowLabel]));
+      if (row.rowLabel && ri === 0) svg.appendChild(el("text", { x: W, y: 10, "text-anchor": "end", "class": "hos-rowlabel" }, M[row.rowLabel]));
       var y0 = d.top + d.hMax; // bottom of the bars
       // guide line at the bottom of the bars
       svg.appendChild(el("line", { x1: 0, y1: y0, x2: W, y2: y0, "class": "hos-grid" }));
