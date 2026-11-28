@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-On Sorting: Guess the sort from its middle state</title>
+<meta name="description" content="See an array partway through a sort and guess which one it is: bubble, selection, insertion, quick or merge. Then replay the steps with the pseudocode line highlighted. Questions are generated at random. Runs in your browser.">
+<link rel="canonical" href="https://r38k51.github.io/hands-on-sorting/">
+<link rel="alternate" hreflang="en" href="https://r38k51.github.io/hands-on-sorting/">
+<link rel="alternate" hreflang="ja" href="https://r38k51.github.io/hands-on-sorting/ja/">
+<link rel="alternate" hreflang="x-default" href="https://r38k51.github.io/hands-on-sorting/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="i18n/en.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/sorts.js"></script>
+<script defer src="assets/quiz.js"></script>
+<script defer src="assets/player.js"></script>
+<script defer src="assets/chart.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<p class="lang-switch"><span aria-current="true" lang="en">English</span> | <a href="ja/" lang="ja" hreflang="ja">日本語</a></p>
+<h1>Hands-On Sorting</h1>
+<p class="subtitle">Guess the sort from its middle state</p>
+</header>
+<main id="main">
+<div class="layout">
+<div class="col-main">
+<div class="modes" role="group" aria-label="Question type">
+<button type="button" class="mode" data-mode="guess" aria-pressed="true">Name the sort</button>
+<button type="button" class="mode" data-mode="nth" aria-pressed="false">Array after pass n</button>
+</div>
+<section class="block question" id="question" aria-labelledby="question-title">
+<noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+</section>
+<section class="block result" id="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">Result</h2>
+<p id="result-verdict" class="verdict"></p>
+<p class="note">Watch the steps below to see how this array comes about.</p>
+<button type="button" id="next" class="primary">Next question</button>
+</section>
+</div>
+<div class="col-side">
+<section class="block player" id="player" aria-labelledby="player-title" hidden>
+<h2 id="player-title">See the steps</h2>
+<p id="player-def" class="def-line"></p>
+<div class="chart-box">
+<svg id="chart" role="img" aria-label=""></svg>
+<p id="chart-end" class="chart-end" hidden>Array in the question</p>
+<p id="chart-error" class="chart-error" hidden>The steps cannot be shown. The result above still stands.</p>
+</div>
+<p id="step-line" class="step-line mono"></p>
+<p id="step-text" class="step-text"></p>
+<div class="controls" id="controls" role="group" aria-label="Playback controls">
+<button type="button" id="btn-first">Back to start</button>
+<button type="button" id="btn-back">Step back</button>
+<button type="button" id="btn-play">Play</button>
+<button type="button" id="btn-forward">Step forward</button>
+</div>
+<div class="speed" role="group" aria-label="Speed">
+<span class="speed-label" aria-hidden="true">Speed</span>
+<button type="button" data-speed="slow" aria-pressed="false">Slow</button>
+<button type="button" data-speed="normal" aria-pressed="true">Normal</button>
+<button type="button" data-speed="fast" aria-pressed="false">Fast</button>
+</div>
+<ol id="code" class="code" aria-label="Pseudocode"></ol>
+<p id="vars" class="vars mono"></p>
+</section>
+<div class="player-empty" id="player-empty"><p>Answer the question and the steps will play here.</p></div>
+</div>
+</div>
+<p id="player-status" class="visually-hidden" role="status"></p>
+
+<section class="block wide" id="defs" aria-labelledby="defs-title">
+<h2 id="defs-title">How passes are counted</h2>
+<details class="fold">
+<summary>What counts as one pass in each sort</summary>
+<div class="def"><p class="def-name"><strong>Bubble sort</strong></p><p>One pass = one sweep from the left, comparing neighbors and swapping when the left one is larger (the range excludes the right-hand end already fixed). After each pass the largest remaining value is fixed at the right end. A pass counts even if no swap happens (there is no early exit).</p></div>
+<div class="def"><p class="def-name"><strong>Selection sort</strong></p><p>One pass = find the smallest value in the unsorted range and swap it with the left end of that range. If it is already there, nothing moves, but it still counts as a pass. Each pass fixes one more value from the left.</p></div>
+<div class="def"><p class="def-name"><strong>Insertion sort</strong></p><p>One pass = take the next value (the 2nd for pass 1) and insert it into the sorted part on its left. After pass k, the leftmost k + 1 values are sorted.</p></div>
+<div class="def"><p class="def-name"><strong>Quick sort</strong></p><p>Scheme: the pivot is the rightmost value of the range. Values smaller than the pivot are gathered on the left, then the pivot is placed between the smaller and larger groups; this is one pass. A range of one value or fewer is skipped and not counted. The left range is handled before the right range. Textbooks and exams may use other schemes; follow the question.</p></div>
+<div class="def"><p class="def-name"><strong>Merge sort</strong></p><p>Scheme: split the range in half (the left half gets the extra value if the count is odd), working down to single values, left range first. Merging two ranges into one sorted range counts as one pass.</p></div>
+</details>
+</section>
+
+<section class="block wide" id="about" aria-labelledby="about-title">
+<h2 id="about-title">About this page</h2>
+<p>The questions and pseudocode were written for this page. Questions are generated at random.</p>
+<p class="exam-note">Counting rules and the quick sort scheme differ between textbooks. Follow whatever your own course or question specifies.</p>
+<p>Not made for people who already know sorting, or who want to compare complexity or speed.</p>
+<p><a href="https://github.com/R38K51/hands-on-sorting" rel="noopener noreferrer">Source code (GitHub)</a></p>
+</section>
+</main>
+</body>
+</html>

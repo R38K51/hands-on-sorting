@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:meta.title}}</title>
+<meta name="description" content="{{t:meta.description}}">
+<link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{base}}assets/style.css">
+<script defer src="{{base}}i18n/{{lang}}.js"></script>
+<script defer src="{{base}}assets/core.js"></script>
+<script defer src="{{base}}assets/sorts.js"></script>
+<script defer src="{{base}}assets/quiz.js"></script>
+<script defer src="{{base}}assets/player.js"></script>
+<script defer src="{{base}}assets/chart.js"></script>
+<script defer src="{{base}}assets/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{t:skip}}</a>
+<header class="site-header">
+<p class="lang-switch">{{langSwitch}}</p>
+<h1>{{t:title}}</h1>
+<p class="subtitle">{{t:subtitle}}</p>
+</header>
+<main id="main">
+<div class="layout">
+<div class="col-main">
+<div class="modes" role="group" aria-label="{{t:mode.group}}">
+<button type="button" class="mode" data-mode="guess" aria-pressed="true">{{t:mode.guess}}</button>
+<button type="button" class="mode" data-mode="nth" aria-pressed="false">{{t:mode.nth}}</button>
+</div>
+<section class="block question" id="question" aria-labelledby="question-title">
+<noscript><p class="noscript">{{t:noscript}}</p></noscript>
+</section>
+<section class="block result" id="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">{{t:r.title}}</h2>
+<p id="result-verdict" class="verdict"></p>
+<p class="note">{{t:r.hint}}</p>
+<button type="button" id="next" class="primary">{{t:r.next}}</button>
+</section>
+</div>
+<div class="col-side">
+<section class="block player" id="player" aria-labelledby="player-title" hidden>
+<h2 id="player-title">{{t:p.title}}</h2>
+<p id="player-def" class="def-line"></p>
+<div class="chart-box">
+<svg id="chart" role="img" aria-label=""></svg>
+<p id="chart-end" class="chart-end" hidden>{{t:p.endLabel}}</p>
+<p id="chart-error" class="chart-error" hidden>{{t:p.error}}</p>
+</div>
+<p id="step-line" class="step-line mono"></p>
+<p id="step-text" class="step-text"></p>
+<div class="controls" id="controls" role="group" aria-label="{{t:p.controls}}">
+<button type="button" id="btn-first">{{t:p.first}}</button>
+<button type="button" id="btn-back">{{t:p.back}}</button>
+<button type="button" id="btn-play">{{t:p.play}}</button>
+<button type="button" id="btn-forward">{{t:p.forward}}</button>
+</div>
+<div class="speed" role="group" aria-label="{{t:p.speed}}">
+<span class="speed-label" aria-hidden="true">{{t:p.speed}}</span>
+<button type="button" data-speed="slow" aria-pressed="false">{{t:p.slow}}</button>
+<button type="button" data-speed="normal" aria-pressed="true">{{t:p.normal}}</button>
+<button type="button" data-speed="fast" aria-pressed="false">{{t:p.fast}}</button>
+</div>
+<ol id="code" class="code" aria-label="{{t:p.code}}"></ol>
+<p id="vars" class="vars mono"></p>
+</section>
+<div class="player-empty" id="player-empty"><p>{{t:p.empty}}</p></div>
+</div>
+</div>
+<p id="player-status" class="visually-hidden" role="status"></p>
+
+<section class="block wide" id="defs" aria-labelledby="defs-title">
+<h2 id="defs-title">{{t:d.title}}</h2>
+<details class="fold">
+<summary>{{t:d.summary}}</summary>
+{{defs}}
+</details>
+</section>
+
+<section class="block wide" id="about" aria-labelledby="about-title">
+<h2 id="about-title">{{t:a.title}}</h2>
+<p>{{t:a.made}}</p>
+{{examNote}}
+<p>{{t:a.notfor}}</p>
+{{noNetwork}}
+<p><a href="{{repoUrl}}" rel="noopener noreferrer">{{t:a.source}}</a></p>
+</section>
+</main>
+</body>
+</html>
