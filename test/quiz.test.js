@@ -133,3 +133,47 @@ test("limit: the most tries per sort stay under half of the cap", function () {
   console.log("max tries:", JSON.stringify(worst));
   Object.keys(worst).forEach(function (k) { assert.ok(worst[k] <= quiz.MAX_TRIES / 2, k + " " + worst[k]); });
 });
+
+// Each sign (hint.<method>) must hold on the shown array, for the correct method, in every question of the fixed seeds.
+function ascending(a, from, to) {
+  for (var i = from + 1; i <= to; i++) if (a[i - 1] > a[i]) return false;
+  return true;
+}
+function signHolds(q) {
+  var a = q.shown, k = q.pass, n = a.length;
+  var sortedAll = a.slice().sort(function (x, y) { return x - y; });
+  var scene = q.trace.scenes[q.trace.scenes.length - 1];
+  switch (q.method) {
+    case "bubble":
+      return a.slice(n - k).join() === sortedAll.slice(n - k).join();
+    case "selection":
+      return a.slice(0, k).join() === sortedAll.slice(0, k).join();
+    case "insertion":
+      return ascending(a, 0, k);
+    case "quick": {
+      var l = scene.mark.range[0], r = scene.mark.range[1], s = scene.mark.moved[0], p = a[s], i;
+      for (i = l; i < s; i++) if (a[i] >= p) return false;
+      for (i = s + 1; i <= r; i++) if (a[i] <= p) return false;
+      return true;
+    }
+    case "merge":
+      return ascending(sorts.overlay(scene), scene.mark.range[0], scene.mark.range[1]);
+  }
+  return false;
+}
+
+test("guess: the sign of the correct method holds on the shown array (fixed seeds)", function () {
+  var seen = {};
+  run("guess", 1000, function (q) {
+    seen[q.method] = true;
+    assert.ok(signHolds(q), q.method + " sign fails for " + key(q.input) + " pass " + q.pass);
+  });
+  assert.equal(Object.keys(seen).length, 5, "all five methods covered");
+});
+
+test("every method has a sign in both languages", function () {
+  var p = h.packs();
+  sorts.METHODS.forEach(function (m) {
+    assert.ok(p.ja.messages["hint." + m] && p.en.messages["hint." + m], m);
+  });
+});

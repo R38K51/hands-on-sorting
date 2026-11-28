@@ -90,6 +90,7 @@ h1 { font-size: var(--fs-h1); margin: 0 0 var(--space-1); }
 h2 { font-size: var(--fs-h2); margin: 0 0 var(--space-2); scroll-margin-top: var(--space-4); }
 p { margin: 0 0 var(--space-2); }
 .note, .def-line, .exam-note { color: var(--c-muted); font-size: var(--fs-small); line-height: 1.5; }
+.def-line { font-size: var(--fs-base); }
 .mono { font-family: var(--font-mono); }
 
 a { color: var(--c-ink); }
@@ -186,6 +187,9 @@ button.primary { background: var(--c-ink); color: var(--c-on-ink); border-color:
 .verdict { font-size: 1.125rem; font-weight: 700; margin-bottom: var(--space-1); }
 .verdict-ok { color: var(--c-ok-fg); }
 .verdict-ng { color: var(--c-ng-fg); }
+.where { margin: 0 0 var(--space-1); }
+.signs { margin-bottom: var(--space-1); }
+.sign { margin: 0 0 var(--space-1); padding-left: var(--space-2); border-left: 3px solid var(--c-ink); font-size: var(--fs-small); line-height: 1.5; }
 .result h2 { margin-bottom: var(--space-1); }
 .result button { margin-top: var(--space-1); }
 
@@ -235,12 +239,19 @@ button.primary { background: var(--c-ink); color: var(--c-on-ink); border-color:
 .hos-bracket { fill: none; stroke: var(--c-ink); stroke-width: 2; }
 
 /* ---------- definitions and about ---------- */
+.fold summary::before { content: "\25B6"; display: inline-block; width: 1.5em; font-size: 0.8em; flex: none; }
+.fold[open] summary::before { content: "\25BC"; }
 .fold summary { min-height: var(--tap-min); display: flex; align-items: center; cursor: pointer; font-weight: 700; touch-action: manipulation; }
 .def { margin-top: var(--space-3); }
 .def-name { margin: 0; }
 .def p:last-child { margin: 0; }
 
 /* ---------- wider screens (em, so that a larger font size also switches the layout) ---------- */
+@media (max-width: 63.99em) {
+  .player .controls { position: sticky; bottom: 0; z-index: 2; margin-bottom: 0; padding: var(--space-2) 0; background: var(--c-bg); }
+  .result .note { display: none; }
+}
+
 @media (min-width: 48em) {
   :root { --chart-h: 260px; }
   .subtitle { display: block; }

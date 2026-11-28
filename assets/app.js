@@ -85,7 +85,11 @@
       questionBox.appendChild(arrayBlock(M["q.middle"], q.shown));
       var note = h("p", "note", M["q.guess.note"] + " ");
       var link = h("a", null, M["q.guess.noteLink"], { href: "#defs" });
-      link.addEventListener("click", function () { document.querySelector("#defs details").open = true; });
+      link.addEventListener("click", function () {
+        var det = document.querySelector("#defs details");
+        det.open = true;
+        document.getElementById("defs").scrollIntoView();
+      });
       note.appendChild(link);
       questionBox.appendChild(note);
     } else {
@@ -198,6 +202,19 @@
     var v = $("result-verdict");
     v.textContent = verdict;
     v.className = "verdict " + (ok ? "verdict-ok" : "verdict-ng");
+    var where = $("result-where"), signs = $("result-signs");
+    signs.textContent = "";
+    if (q.mode === "guess") {
+      where.textContent = msg("r.where", { method: M["m." + q.method], k: q.pass });
+      where.hidden = false;
+      signs.appendChild(h("p", "sign", msg("r.sign.correct", { method: M["m." + q.answer], hint: M["hint." + q.answer] })));
+      if (!ok) {
+        var mine = q.options[idx];
+        signs.appendChild(h("p", "sign", msg("r.sign.yours", { method: M["m." + mine], hint: M["hint." + mine] })));
+      }
+    } else {
+      where.hidden = true;
+    }
     resultBox.hidden = false;
     emptyBox.hidden = true;
     playerBox.hidden = false;
