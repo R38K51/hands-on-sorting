@@ -1,0 +1,9 @@
+{
+  "name": "hands-on-sorting",
+  "private": true,
+  "description": "Guess the sorting method from an array partway through it, then replay the steps with the pseudocode line highlighted.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "build": "node tools/build.js"
+  }
+}
