@@ -262,6 +262,9 @@
     var whyText = ok ? null : marks.why(q, idx, M);
     whyBox.textContent = whyText || "";
     whyBox.hidden = !whyText;
+    var defText = ok ? null : marks.defLine(q, idx, M), defBox = $("result-def");
+    defBox.textContent = defText || "";
+    defBox.hidden = !defText;
     signs.textContent = "";
     if (q.mode === "guess") {
       where.textContent = msg("r.where", { method: M["m." + q.method], k: q.pass });

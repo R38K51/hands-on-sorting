@@ -34,7 +34,7 @@ A single static page. You are shown a starting array and the array partway throu
 - **Two question types.** "Name the sort" shows a middle array and asks which sort made it. "Array after pass n" asks which of four arrays you get right after pass n of a given sort.
 - **Five sorts.** Bubble, selection, insertion, quick and merge sort.
 - **Random questions.** Each question is generated in the browser, so you can keep practicing.
-- **Explanation after you answer.** The page shows the correct answer, which pass the array belongs to, and the sign that identifies that sort.
+- **Explanation after you answer.** The page shows the correct answer, which pass the array belongs to, and the sign that identifies that sort. In "Array after pass n", a wrong answer also shows which pass your chosen array really comes from, and how the correct sort counts a pass.
 - **Step playback.** Play, pause, step forward or back, jump to the question's array, and choose slow, normal or fast. Each step has a short explanation, the pseudocode line in use, and the current variables.
 - **Definitions of a "pass".** A section explains how passes are counted for each sort, because textbooks differ.
 - **English and Japanese pages**, each usable on a phone.
@@ -94,7 +94,7 @@ npm test
 - **問題は2種類。** 「手法を当てる」は、途中の配列を見て、どのソートでできたかを答えます。「n回目の処理後」は、あるソートのn回目の処理の直後の配列を、4つの中から選びます。
 - **5つのソート。** バブルソート、選択ソート、挿入ソート、クイックソート、マージソートです。
 - **ランダムな問題。** 問題はブラウザの中で作られるので、何度でも練習できます。
-- **答えたあとの解説。** 正解、その配列が何回目の処理の直後か、そのソートを見分けるポイントが表示されます。
+- **答えたあとの解説。** 正解、その配列が何回目の処理の直後か、そのソートを見分けるポイントが表示されます。「n回目の処理後」で間違えたときは、選んだ配列が実際には何回目の直後のものか、正解のソートでの1回の数え方も表示されます。
 - **手順の再生。** 再生、一時停止、1つ進む、1つ戻る、問題の配列へ移動ができ、速さは遅い、ふつう、速いから選べます。各手順に、短い説明、使っている擬似コードの行、いまの変数の値が出ます。
 - **「1回の処理」の定義。** 教科書によって数え方が違うため、ソートごとの数え方を説明する欄があります。
 - **英語版と日本語版**があり、どちらもスマホで使えます。

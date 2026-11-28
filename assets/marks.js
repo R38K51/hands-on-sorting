@@ -69,12 +69,19 @@
   function why(q, index, M) {
     if (q.mode !== "nth" || index === q.answer) return null;
     var src = q.options[index].src;
-    if (!src) return null;
-    if (src.pass === 0) return M["r.why.start"];
-    return core.fmt(M["r.why"], { method: M["m." + src.method], k: src.pass });
+    var letter = M["q.letters"][index];
+    if (!src) return core.fmt(M["r.why.none"], { letter: letter });
+    if (src.pass === 0) return core.fmt(M["r.why.start"], { letter: letter });
+    return core.fmt(M["r.why"], { letter: letter, method: M["m." + src.method], k: src.pass });
   }
 
-  var api = { build: build, ariaText: ariaText, labelText: labelText, why: why };
+  // How the right method counts a pass (reuses the definition line). Wrong "after pass n" answers only.
+  function defLine(q, index, M) {
+    if (q.mode !== "nth" || index === q.answer) return null;
+    return core.fmt(M["r.def"], { method: M["m." + q.method], def: M["d.def." + q.method] });
+  }
+
+  var api = { build: build, ariaText: ariaText, labelText: labelText, why: why, defLine: defLine };
 
   if (isNode) {
     module.exports = api;

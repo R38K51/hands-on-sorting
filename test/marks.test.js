@@ -185,7 +185,7 @@ test("the reason for a wrong 'after pass n' answer points at the option's own me
         var arr = opt.src.pass === 0 ? q.input : tr.scenes[tr.passEnds[opt.src.pass - 1]].a;
         assert.deepEqual(opt.arr, arr, "option array equals the array after the named pass");
         if (opt.src.pass === 0) {
-          assert.equal(text, M["r.why.start"]);
+          assert.equal(text, M["r.why.start"].replace("{letter}", M["q.letters"][i]));
           withStart++;
         } else {
           assert.ok(text.indexOf(M["m." + opt.src.method]) >= 0, "method name in the reason");
@@ -196,6 +196,28 @@ test("the reason for a wrong 'after pass n' answer points at the option's own me
     });
   });
   assert.ok(withStart > 0 && withPass > 0, "both kinds of reason are met by the fixed seeds");
+});
+
+test("wrong 'after pass n' answers name the chosen letter and quote the right method's pass definition", function () {
+  [packs.en.messages, packs.ja.messages].forEach(function (M) {
+    nth.forEach(function (q) {
+      q.options.forEach(function (opt, i) {
+        var why = marks.why(q, i, M), def = marks.defLine(q, i, M);
+        if (i === q.answer) { assert.equal(def, null); return; }
+        assert.ok(why.indexOf(M["q.letters"][i]) >= 0, "chosen letter in the reason");
+        assert.ok(def.indexOf(M["d.def." + q.method]) >= 0 && def.indexOf(M["m." + q.method]) >= 0);
+        assert.ok(!/[{}]/.test(def) && !/[{}]/.test(why));
+      });
+    });
+  });
+  // an option with no origin gets the "none" sentence
+  var q0 = nth[0], fake = { mode: "nth", answer: q0.answer, options: q0.options.map(function (o) { return { arr: o.arr }; }) };
+  var wrongIdx = q0.answer === 0 ? 1 : 0;
+  [packs.en.messages, packs.ja.messages].forEach(function (M) {
+    var t = marks.why(fake, wrongIdx, M);
+    assert.ok(t.indexOf(M["q.letters"][wrongIdx]) >= 0 && !/[{}]/.test(t));
+  });
+  assert.equal(marks.defLine(guess[0], 0, packs.en.messages), null);
 });
 
 test("no reason line for guess questions", function () {
