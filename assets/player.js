@@ -19,7 +19,7 @@
     return { index: 0, last: last, playing: false, speed: "normal" };
   }
 
-  // action: "forward" | "back" | "first" | "play" | "pause" | "tick" | { speed: "slow" | "normal" | "fast" }.
+  // action: "forward" | "back" | "first" | "toQuestion" | "play" | "pause" | "tick" | { speed: "slow" | "normal" | "fast" }.
   // Returns { state, announce }. announce is true only for the user's own steps, a pause,
   // and arriving at the last scene (never for the steps of automatic playback).
   function reduce(st, action) {
@@ -43,6 +43,11 @@
       case "first":
         s.index = 0;
         s.playing = false;
+        break;
+      case "toQuestion":
+        s.index = s.last;
+        s.playing = false;
+        announce = true;
         break;
       case "play":
         if (s.index >= s.last) s.index = 0;

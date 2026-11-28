@@ -86,3 +86,13 @@ test("every scene highlights one line inside the pseudocode", function () {
     });
   });
 });
+
+test("jump to the question: goes to the last scene, stops playing, is spoken; playing again restarts", function () {
+  var r = player.reduce({ index: 1, last: 5, playing: true, speed: "fast" }, "toQuestion");
+  assert.equal(r.state.index, 5);
+  assert.equal(r.state.playing, false);
+  assert.equal(r.state.speed, "fast");
+  assert.equal(r.announce, true);
+  assert.equal(player.reduce(r.state, "first").state.index, 0);
+  assert.equal(player.reduce(r.state, "play").state.index, 0);
+});

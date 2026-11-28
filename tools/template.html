@@ -16,6 +16,7 @@
 <script defer src="{{base}}assets/core.js"></script>
 <script defer src="{{base}}assets/sorts.js"></script>
 <script defer src="{{base}}assets/quiz.js"></script>
+<script defer src="{{base}}assets/marks.js"></script>
 <script defer src="{{base}}assets/player.js"></script>
 <script defer src="{{base}}assets/chart.js"></script>
 <script defer src="{{base}}assets/app.js"></script>
@@ -40,6 +41,7 @@
 <section class="block result" id="result" aria-labelledby="result-title" hidden>
 <h2 id="result-title" tabindex="-1">{{t:r.title}}</h2>
 <p id="result-verdict" class="verdict"></p>
+<p id="result-why" class="why" hidden></p>
 <p id="result-where" class="where" hidden></p>
 <div id="result-signs" class="signs"></div>
 <p class="note">{{t:r.hint}}</p>
@@ -56,12 +58,14 @@
 <p id="chart-error" class="chart-error" hidden>{{t:p.error}}</p>
 </div>
 <p id="step-line" class="step-line mono"></p>
+<p id="at-question" class="at-question" hidden><svg class="at-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="currentColor"/></svg><span id="at-question-text"></span></p>
 <p id="step-text" class="step-text"></p>
 <div class="controls" id="controls" role="group" aria-label="{{t:p.controls}}">
-<button type="button" id="btn-first">{{t:p.first}}</button>
-<button type="button" id="btn-back">{{t:p.back}}</button>
-<button type="button" id="btn-play">{{t:p.play}}</button>
-<button type="button" id="btn-forward">{{t:p.forward}}</button>
+<button type="button" id="btn-play" class="c-play">{{t:p.play}}</button>
+<button type="button" id="btn-toq" class="c-toq">{{t:p.toQuestion}}</button>
+<button type="button" id="btn-first" class="c-sub">{{t:p.first}}</button>
+<button type="button" id="btn-back" class="c-sub">{{t:p.back}}</button>
+<button type="button" id="btn-forward" class="c-sub">{{t:p.forward}}</button>
 </div>
 <div class="speed" role="group" aria-label="{{t:p.speed}}">
 <span class="speed-label" aria-hidden="true">{{t:p.speed}}</span>

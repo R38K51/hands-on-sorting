@@ -6,8 +6,8 @@
   "use strict";
 
   var core = window.HOS_CORE, sorts = window.HOS_SORTS, quiz = window.HOS_QUIZ;
-  var player = window.HOS_PLAYER, chart = window.HOS_CHART, pack = window.HOS_I18N;
-  if (!core || !sorts || !quiz || !player || !chart || !pack) return;
+  var player = window.HOS_PLAYER, chart = window.HOS_CHART, pack = window.HOS_I18N, marks = window.HOS_MARKS;
+  if (!core || !sorts || !quiz || !player || !chart || !pack || !marks) return;
   var M = pack.messages;
 
   function $(id) { return document.getElementById(id); }
@@ -59,6 +59,52 @@
     box.appendChild(h("p", "array-label", label));
     box.appendChild(tiles(values, true));
     return box;
+  }
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  // Lays the sign of the right method over one row of tiles (after checking).
+  // The sign comes from the question's step record (HOS_MARKS.build), not from a new calculation.
+  function applyMarks(tilesEl, desc, fixedCell) {
+    var wrap = h("div", "mk-wrap");
+    tilesEl.parentNode.insertBefore(wrap, tilesEl);
+    var cols = "repeat(" + desc.n + ", " + (fixedCell ? "32px" : "minmax(0, 46px)") + ")";
+    if (desc.pivot >= 0) {
+      var top = h("div", "mk-top", null, { "aria-hidden": "true" });
+      top.style.gridTemplateColumns = cols;
+      var pv = h("span", "mk-pivot-tag");
+      pv.style.gridColumn = String(desc.pivot + 1);
+      if (desc.pivot === 0) pv.style.justifySelf = "start";
+      else if (desc.pivot === desc.n - 1) pv.style.justifySelf = "end";
+      var dia = document.createElementNS(SVG_NS, "svg");
+      dia.setAttribute("width", "10"); dia.setAttribute("height", "10");
+      dia.setAttribute("viewBox", "0 0 10 10"); dia.setAttribute("aria-hidden", "true");
+      dia.setAttribute("focusable", "false");
+      var poly = document.createElementNS(SVG_NS, "polygon");
+      poly.setAttribute("points", "5,0 10,5 5,10 0,5");
+      poly.setAttribute("fill", "currentColor");
+      dia.appendChild(poly);
+      pv.appendChild(dia);
+      pv.appendChild(document.createTextNode(M["b.pivot"]));
+      top.appendChild(pv);
+      wrap.appendChild(top);
+    }
+    wrap.appendChild(tilesEl);
+    var vals = tilesEl.querySelectorAll(".tile-val");
+    desc.tint.forEach(function (i) { if (vals[i]) vals[i].classList.add("mk-tint"); });
+    if (desc.pivot >= 0 && vals[desc.pivot]) vals[desc.pivot].classList.add("mk-pivot");
+    var band = h("div", "mk-band", null, { role: "img", "aria-label": marks.ariaText(desc, M) });
+    band.style.gridTemplateColumns = cols;
+    desc.segs.forEach(function (sg) {
+      var span = (sg.from + 1) + " / " + (sg.to + 2);
+      var br = h("span", "mk-br mk-" + sg.style, null, { "aria-hidden": "true" });
+      br.style.gridColumn = span;
+      var lab = h("span", "mk-lab mk-" + sg.align, marks.labelText(sg, M), { "aria-hidden": "true" });
+      lab.style.gridColumn = span;
+      band.appendChild(br);
+      band.appendChild(lab);
+    });
+    wrap.appendChild(band);
   }
 
   function scoreText() {
@@ -141,21 +187,17 @@
     if (name === "check") revealResult();
   }
 
-  // Keep the top of the result and of the chart on screen after checking.
-  // Focus alone would scroll to fit the left column and push the chart up.
+  // After checking, put the top of the question (the array and its sign) at the top of the screen.
+  // Focus alone would scroll to fit the left column and push the array up.
   function revealResult() {
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var r = resultBox.getBoundingClientRect();
-    var c = playerBox.getBoundingClientRect();
-    var top = Math.min(r.top, c.top);
-    var fits = r.top >= 0 && r.bottom <= vh && c.top >= 0;
-    if (fits) return;
-    window.scrollBy(0, top - 8);
+    var title = $("question-title");
+    if (title && title.scrollIntoView) title.scrollIntoView({ block: "start" });
   }
 
   function newQuestion(focus) {
     stopPlay();
     state.answered = false;
+    questionBox.classList.remove("is-answered");
     resultBox.hidden = true;
     playerBox.hidden = true;
     emptyBox.hidden = false;
@@ -194,6 +236,20 @@
       }
     });
     $("check").disabled = true;
+    var desc = marks.build(q);
+    questionBox.classList.add("is-answered");
+    if (q.mode === "guess") {
+      // Fold what is no longer needed: the question text, the other choices, the check button.
+      questionBox.querySelector("legend").hidden = true;
+      questionBox.querySelector(".note").hidden = true;
+      questionBox.querySelector(".actions").hidden = true;
+      Array.prototype.forEach.call(labels, function (label, i) {
+        if (i !== correctIndex && i !== idx) label.hidden = true;
+      });
+      applyMarks(questionBox.querySelectorAll(".array")[1].querySelector(".tiles"), desc, false);
+    } else {
+      applyMarks(labels[correctIndex].querySelector(".tiles"), desc, true);
+    }
 
     var verdict;
     if (ok) verdict = M["r.correct"];
@@ -202,7 +258,10 @@
     var v = $("result-verdict");
     v.textContent = verdict;
     v.className = "verdict " + (ok ? "verdict-ok" : "verdict-ng");
-    var where = $("result-where"), signs = $("result-signs");
+    var where = $("result-where"), signs = $("result-signs"), whyBox = $("result-why");
+    var whyText = ok ? null : marks.why(q, idx, M);
+    whyBox.textContent = whyText || "";
+    whyBox.hidden = !whyText;
     signs.textContent = "";
     if (q.mode === "guess") {
       where.textContent = msg("r.where", { method: M["m." + q.method], k: q.pass });
@@ -237,7 +296,10 @@
   function startPlay(q) {
     stopPlay();
     var scenes = q.trace.scenes;
-    play = { scenes: scenes, ps: player.init(scenes.length - 1), timer: null, method: q.method, maxValue: Math.max.apply(null, q.input), broken: false };
+    play = {
+      scenes: scenes, ps: player.init(scenes.length - 1), timer: null, method: q.method, pass: q.pass,
+      maxValue: Math.max.apply(null, q.input), broken: false
+    };
     $("player-def").textContent = M["d.def." + q.method];
     buildCode(q.method);
     Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (b) {
@@ -292,23 +354,28 @@
         });
       }
       $("chart-end").hidden = !isLast;
+      $("at-question").hidden = !isLast;
+      if (isLast) $("at-question-text").textContent = msg("p.atQuestion", { method: M["m." + play.method], k: play.pass });
       $("chart-error").hidden = true;
       svg.hidden = false;
     } catch (e) {
       svg.hidden = true;
       $("chart-error").hidden = false;
       $("chart-end").hidden = true;
+      $("at-question").hidden = true;
       play.broken = true;
     }
     $("btn-first").disabled = ps.index === 0;
     $("btn-back").disabled = ps.index === 0;
     $("btn-forward").disabled = isLast;
+    $("btn-toq").disabled = isLast;
     var playBtn = $("btn-play");
     playBtn.textContent = ps.playing ? M["p.pause"] : (isLast ? M["p.again"] : M["p.play"]);
     Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-speed") === ps.speed ? "true" : "false");
     });
-    if (hadFocus && document.activeElement && document.activeElement.disabled) playBtn.focus();
+    var now = document.activeElement;
+    if (hadFocus && (!now || now === document.body || now.disabled)) playBtn.focus();
   }
 
   function schedule() {
@@ -340,6 +407,10 @@
   $("btn-first").addEventListener("click", function () { act("first"); });
   $("btn-back").addEventListener("click", function () { act("back"); });
   $("btn-forward").addEventListener("click", function () { act("forward"); });
+  $("btn-toq").addEventListener("click", function () {
+    $("btn-play").focus({ preventScroll: true }); // the button turns disabled right after; keep the focus on the controls
+    act("toQuestion");
+  });
   $("btn-play").addEventListener("click", function () { act(play && play.ps.playing ? "pause" : "play"); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (b) {
     b.addEventListener("click", function () { act({ speed: b.getAttribute("data-speed") }); });

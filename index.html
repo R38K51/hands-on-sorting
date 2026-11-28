@@ -18,6 +18,7 @@
 <script defer src="assets/core.js"></script>
 <script defer src="assets/sorts.js"></script>
 <script defer src="assets/quiz.js"></script>
+<script defer src="assets/marks.js"></script>
 <script defer src="assets/player.js"></script>
 <script defer src="assets/chart.js"></script>
 <script defer src="assets/app.js"></script>
@@ -42,6 +43,7 @@
 <section class="block result" id="result" aria-labelledby="result-title" hidden>
 <h2 id="result-title" tabindex="-1">Result</h2>
 <p id="result-verdict" class="verdict"></p>
+<p id="result-why" class="why" hidden></p>
 <p id="result-where" class="where" hidden></p>
 <div id="result-signs" class="signs"></div>
 <p class="note">Watch the steps below to see how this array comes about.</p>
@@ -58,12 +60,14 @@
 <p id="chart-error" class="chart-error" hidden>The steps cannot be shown. The result above still stands.</p>
 </div>
 <p id="step-line" class="step-line mono"></p>
+<p id="at-question" class="at-question" hidden><svg class="at-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="currentColor"/></svg><span id="at-question-text"></span></p>
 <p id="step-text" class="step-text"></p>
 <div class="controls" id="controls" role="group" aria-label="Playback controls">
-<button type="button" id="btn-first">Back to start</button>
-<button type="button" id="btn-back">Step back</button>
-<button type="button" id="btn-play">Play</button>
-<button type="button" id="btn-forward">Step forward</button>
+<button type="button" id="btn-play" class="c-play">Play</button>
+<button type="button" id="btn-toq" class="c-toq">Jump to the question</button>
+<button type="button" id="btn-first" class="c-sub">Back to start</button>
+<button type="button" id="btn-back" class="c-sub">Step back</button>
+<button type="button" id="btn-forward" class="c-sub">Step forward</button>
 </div>
 <div class="speed" role="group" aria-label="Speed">
 <span class="speed-label" aria-hidden="true">Speed</span>
@@ -86,7 +90,7 @@
 <div class="def"><p class="def-name"><strong>Bubble sort</strong></p><p>One pass = one sweep from the left, comparing neighbors and swapping when the left one is larger (the range excludes the right-hand end already fixed). After each pass the largest remaining value is fixed at the right end. A pass counts even if no swap happens (there is no early exit).</p></div>
 <div class="def"><p class="def-name"><strong>Selection sort</strong></p><p>One pass = find the smallest value in the unsorted range and swap it with the left end of that range. If it is already there, nothing moves, but it still counts as a pass. Each pass fixes one more value from the left.</p></div>
 <div class="def"><p class="def-name"><strong>Insertion sort</strong></p><p>One pass = take the next value (the 2nd for pass 1) and insert it into the sorted part on its left. After pass k, the leftmost k + 1 values are sorted.</p></div>
-<div class="def"><p class="def-name"><strong>Quick sort</strong></p><p>Scheme: the pivot is the rightmost value of the range. Values smaller than the pivot are gathered on the left, then the pivot is placed between the smaller and larger groups; this is one pass. A range of one value or fewer is skipped and not counted. The left range is handled before the right range. Textbooks and exams may use other schemes; follow the question.</p></div>
+<div class="def"><p class="def-name"><strong>Quick sort</strong></p><p>The pivot is the rightmost value of the range. Smaller values are gathered on the left; placing the pivot between the smaller and larger groups is one pass. A range of one value or fewer does nothing and is not counted. The left range goes first. Other schemes exist, so follow the question.</p></div>
 <div class="def"><p class="def-name"><strong>Merge sort</strong></p><p>Scheme: split the range in half (the left half gets the extra value if the count is odd), working down to single values, left range first. Merging two ranges into one sorted range counts as one pass.</p></div>
 </details>
 </section>

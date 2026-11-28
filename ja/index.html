@@ -18,6 +18,7 @@
 <script defer src="../assets/core.js"></script>
 <script defer src="../assets/sorts.js"></script>
 <script defer src="../assets/quiz.js"></script>
+<script defer src="../assets/marks.js"></script>
 <script defer src="../assets/player.js"></script>
 <script defer src="../assets/chart.js"></script>
 <script defer src="../assets/app.js"></script>
@@ -42,6 +43,7 @@
 <section class="block result" id="result" aria-labelledby="result-title" hidden>
 <h2 id="result-title" tabindex="-1">結果</h2>
 <p id="result-verdict" class="verdict"></p>
+<p id="result-why" class="why" hidden></p>
 <p id="result-where" class="where" hidden></p>
 <div id="result-signs" class="signs"></div>
 <p class="note">下の動きで、この配列までの手順を確かめられます。</p>
@@ -58,12 +60,14 @@
 <p id="chart-error" class="chart-error" hidden>動きを表示できません。結果は上のとおりです。</p>
 </div>
 <p id="step-line" class="step-line mono"></p>
+<p id="at-question" class="at-question" hidden><svg class="at-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="currentColor"/></svg><span id="at-question-text"></span></p>
 <p id="step-text" class="step-text"></p>
 <div class="controls" id="controls" role="group" aria-label="再生の操作">
-<button type="button" id="btn-first">最初へ</button>
-<button type="button" id="btn-back">1手戻る</button>
-<button type="button" id="btn-play">再生</button>
-<button type="button" id="btn-forward">1手進む</button>
+<button type="button" id="btn-play" class="c-play">再生</button>
+<button type="button" id="btn-toq" class="c-toq">問題の場面へ</button>
+<button type="button" id="btn-first" class="c-sub">最初へ</button>
+<button type="button" id="btn-back" class="c-sub">1手戻る</button>
+<button type="button" id="btn-forward" class="c-sub">1手進む</button>
 </div>
 <div class="speed" role="group" aria-label="速さ">
 <span class="speed-label" aria-hidden="true">速さ</span>
@@ -86,7 +90,7 @@
 <div class="def"><p class="def-name"><strong>バブルソート</strong></p><p>「1回」＝左端から右へ、隣どうしを順に比べて、左が大きければ入れ替えながら進む1往復分（比べる範囲は、確定した右端を除く）。1回ごとに、その回の最大値が右端に確定する。入れ替えが1度も起きなくても、回数は進む（早く終わる工夫はしない）。</p></div>
 <div class="def"><p class="def-name"><strong>選択ソート</strong></p><p>「1回」＝まだ確定していない範囲から最小値を探し、その範囲の左端と入れ替えるまで。最小値がすでに左端にあるときも、入れ替えは起きないが1回と数える。1回ごとに、左端から1つずつ確定する。</p></div>
 <div class="def"><p class="def-name"><strong>挿入ソート</strong></p><p>「1回」＝左から2番目以降の値を1つ取り、その左にある整列済みの部分の正しい位置へ入れるまで。1回目は2番目の値を入れる。k 回目の後、左の k＋1 個が整列済みになる。</p></div>
-<div class="def"><p class="def-name"><strong>クイックソート</strong></p><p>方式：基準（pivot）は区間の右端の値。基準より小さい値を区間の左に集め、最後に基準を、小さいグループと大きいグループの間に置くまでを「1回」と数える。区間が1個以下ならなにもせず、回数にも数えない。左の区間を先、右の区間を後に処理する。教科書や試験で方式が違うことがあるので、問題文の指定に従うこと。</p></div>
+<div class="def"><p class="def-name"><strong>クイックソート</strong></p><p>基準は区間の右端の値。基準より小さい値を左に集め、基準を小さい組と大きい組の間に置くまでが「1回」。区間が1個以下なら何もせず、数えない。左の区間を先に処理する。試験では方式が違うことがあるので、問題文の指定に従う。</p></div>
 <div class="def"><p class="def-name"><strong>マージソート</strong></p><p>方式：区間を半分に分け（左の個数が同じか1つ多い）、これ以上分けられなくなるまで、左の区間、右の区間の順に進む。2つの区間を1つの整列済みの区間にまとめる（併合する）ことを「1回」と数える。</p></div>
 </details>
 </section>

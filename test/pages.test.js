@@ -93,3 +93,11 @@ test("style rules: no outline:none, no text-overflow, em in media queries, no in
   assert.ok(/:focus-visible/.test(css));
   assert.ok(/min-height:\s*var\(--tap-min\)/.test(css));
 });
+
+test("pages carry the sign script, the reason line, the question marker and the jump button", function () {
+  Object.keys(files).filter(function (r) { return /\.html$/.test(r); }).forEach(function (rel) {
+    ["assets/marks.js", 'id="result-why"', 'id="at-question"', 'id="btn-toq"'].forEach(function (needle) {
+      assert.ok(files[rel].indexOf(needle) > 0, rel + " has " + needle);
+    });
+  });
+});
