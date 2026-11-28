@@ -72,7 +72,7 @@
   // Total height of the figure and where each row starts.
   function size(method, chartH) {
     var hMax = Math.max(80, chartH - 60);
-    var topPad = method === "quick" ? 76 : method === "merge" ? 54 : 24;
+    var topPad = method === "quick" ? 80 : method === "merge" ? 58 : 24;
     var botPad = 56;
     if (method !== "merge") {
       return { height: topPad + hMax + botPad, rows: [{ top: topPad, hMax: hMax }] };
@@ -116,7 +116,7 @@
         return;
       }
       if (row.rowLabel && ri > 0) svg.appendChild(el("text", { x: 0, y: d.labelY, "class": "hos-rowlabel" }, M[row.rowLabel]));
-      if (row.rowLabel && ri === 0) svg.appendChild(el("text", { x: W, y: 10, "text-anchor": "end", "class": "hos-rowlabel" }, M[row.rowLabel]));
+      if (row.rowLabel && ri === 0) svg.appendChild(el("text", { x: W, y: 14, "text-anchor": "end", "class": "hos-rowlabel" }, M[row.rowLabel]));
       var y0 = d.top + d.hMax; // bottom of the bars
       // guide line at the bottom of the bars
       svg.appendChild(el("line", { x1: 0, y1: y0, x2: W, y2: y0, "class": "hos-grid" }));
@@ -149,8 +149,8 @@
         }
         if (b.label) svg.appendChild(el("text", { x: cx, y: y0 + 52, "class": "hos-tag", "text-anchor": "middle" }, M[b.label]));
       });
-      var lineY = { range: 16, left: 36, right: 36 };
-      if (method === "quick") lineY.range = 16;
+      var lineY = { range: 20, left: 40, right: 40 };
+      if (method === "quick") lineY.range = 20;
       row.brackets.forEach(function (br) {
         var y = lineY[br.kind], x1 = bx(br.from), x2 = bx(br.to) + bw;
         svg.appendChild(el("path", { d: "M" + x1 + " " + (y + 6) + " V" + y + " H" + x2 + " V" + (y + 6), "class": "hos-bracket" }));

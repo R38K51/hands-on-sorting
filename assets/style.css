@@ -135,8 +135,10 @@ button {
   color: var(--c-fg);
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   overflow-wrap: anywhere;
 }
+@media (hover: hover) { button:not(:disabled):not(.primary):not(.check):not([aria-pressed="true"]):hover { background: var(--c-ink-tint); border-color: var(--c-ink); } button.primary:not(:disabled):hover, .check:not(:disabled):hover { filter: brightness(1.15); } }
 button:disabled { color: var(--c-muted); cursor: default; border-style: dashed; }
 button[aria-pressed="true"] {
   font-weight: 700; background: var(--c-ink-tint); border-color: var(--c-ink);

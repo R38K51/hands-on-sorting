@@ -132,7 +132,21 @@
   function focusId(name) {
     var id = player.focusTarget(name);
     var e = id && $(id);
-    if (e) e.focus();
+    if (!e) return;
+    e.focus({ preventScroll: true });
+    if (name === "check") revealResult();
+  }
+
+  // Keep the top of the result and of the chart on screen after checking.
+  // Focus alone would scroll to fit the left column and push the chart up.
+  function revealResult() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var r = resultBox.getBoundingClientRect();
+    var c = playerBox.getBoundingClientRect();
+    var top = Math.min(r.top, c.top);
+    var fits = r.top >= 0 && r.bottom <= vh && c.top >= 0;
+    if (fits) return;
+    window.scrollBy(0, top - 8);
   }
 
   function newQuestion(focus) {

@@ -52,3 +52,10 @@ test("scripts: the page files the template loads all exist", function () {
     assert.ok(fs.existsSync(path.join(h.ROOT, rel)), rel);
   });
 });
+
+test("app: focus moves never scroll by themselves; the page reveals the result itself", function () {
+  var src = fs.readFileSync(path.join(__dirname, "..", "assets", "app.js"), "utf8");
+  assert.ok(/\.focus\(\{ preventScroll: true \}\)/.test(src));
+  assert.ok(!/\.focus\(\)/.test(src.replace(/playBtn\.focus\(\)/, "")));
+  assert.ok(/function revealResult/.test(src));
+});
