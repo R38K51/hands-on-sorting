@@ -13,7 +13,7 @@
 
 [English](#english) · [日本語](#日本語) · [Live page / 公開ページ](https://r38k51.github.io/hands-on-sorting/)
 
-<img src="docs/screenshots/en-d.png" alt="English page after answering: quick sort steps with the pseudocode line highlighted / 英語版：回答後のクイックソートの手順と、強調された擬似コードの行" width="720">
+<img src="docs/screenshots/en-d.png" alt="English page after answering: quick sort steps with the pseudocode line highlighted / 英語版：回答後のクイックソートの手順と、強調された疑似コードの行" width="720">
 
 </div>
 
@@ -72,6 +72,7 @@ npm test
 
 - Counting rules and the quick sort scheme differ between textbooks. Follow whatever your own course or question specifies. The page states the rules it uses.
 - The page only runs in a browser with JavaScript turned on.
+- Not official exam material.
 
 ### License
 
@@ -85,7 +86,7 @@ npm test
 
 [English](#english)
 
-1ページだけの静的なページです。初めの配列と、ソートの途中の配列が出るので、バブル、選択、挿入、クイック、マージのどのソートかを当てます。答えたあとは、手順を1つずつ再生でき、対応する擬似コードの行が強調されます。問題はブラウザの中でランダムに作られます。英語版（`/`）と日本語版（`/ja/`）があります。
+1ページだけの静的なページです。初めの配列と、ソートの途中の配列が出るので、バブル、選択、挿入、クイック、マージのどのソートかを当てます。答えたあとは、手順を1つずつ再生でき、対応する疑似コードの行が強調されます。問題はブラウザの中でランダムに作られます。英語版（`/`）と日本語版（`/ja/`）があります。
 
 **公開ページ：** https://r38k51.github.io/hands-on-sorting/ja/
 
@@ -95,7 +96,7 @@ npm test
 - **5つのソート。** バブルソート、選択ソート、挿入ソート、クイックソート、マージソートです。
 - **ランダムな問題。** 問題はブラウザの中で作られるので、何度でも練習できます。
 - **答えたあとの解説。** 正解、その配列が何回目の処理の直後か、そのソートを見分けるポイントが表示されます。「n回目の処理後」で間違えたときは、選んだ配列が実際には何回目の直後のものか、正解のソートでの1回の数え方も表示されます。
-- **手順の再生。** 再生、一時停止、1つ進む、1つ戻る、問題の配列へ移動ができ、速さは遅い、ふつう、速いから選べます。各手順に、短い説明、使っている擬似コードの行、いまの変数の値が出ます。
+- **手順の再生。** 再生、一時停止、1つ進む、1つ戻る、問題の配列へ移動ができ、速さは遅い、ふつう、速いから選べます。各手順に、短い説明、使っている疑似コードの行、いまの変数の値が出ます。
 - **「1回の処理」の定義。** 教科書によって数え方が違うため、ソートごとの数え方を説明する欄があります。
 - **英語版と日本語版**があり、どちらもスマホで使えます。
 
@@ -132,6 +133,7 @@ npm test
 
 - 処理の数え方やクイックソートのやり方は、教科書によって違います。授業や問題で決められた方法に従ってください。このページが使う決まりは、ページ内に書いてあります。
 - JavaScript を有効にしたブラウザでしか動きません。
+- 公式の教材ではありません。
 
 ### ライセンス
 

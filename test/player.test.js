@@ -66,7 +66,7 @@ test("the last scene's text ends with the closing line; the first scene's does n
 
 test("the step line shows the pass in progress, and not on a pass-end scene", function () {
   var tr = sorts.trace("selection", [3, 1, 2, 4]);
-  assert.ok(player.stepLine(tr.scenes[1], 1, 5, M).indexOf("1 回目の処理の途中") > 0);
+  assert.ok(player.stepLine(tr.scenes[1], 1, 5, M).indexOf("1回目の処理の途中") > 0);
   var end = tr.scenes[tr.passEnds[0]];
   assert.ok(player.stepLine(end, 3, 5, M).indexOf("処理の途中") < 0);
 });

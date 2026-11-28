@@ -23,7 +23,7 @@ function seeded(seed, n) {
   return out;
 }
 
-// Rules for the difference between two neighbouring scenes.
+// Rules for the difference between two neighboring scenes.
 function oneStep(method, prev, cur) {
   var diff = [];
   for (var i = 0; i < cur.a.length; i++) if (cur.a[i] !== prev.a[i]) diff.push(i);

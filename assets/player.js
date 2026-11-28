@@ -108,7 +108,7 @@
   // "Step 3 / 12" with the pass in progress.
   function stepLine(scene, index, last, M) {
     var line = core.fmt(M["p.step"], { i: index, n: last });
-    if (scene.pass > 0 && scene.passEnd === 0) line += "  " + core.fmt(M["p.pass"], { k: scene.pass });
+    if (scene.pass > 0 && scene.passEnd === 0) line += M["p.sep"] + core.fmt(M["p.pass"], { k: scene.pass });
     return line;
   }
 

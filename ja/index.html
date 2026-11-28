@@ -7,7 +7,7 @@
 <title>動かして分かるソート｜途中経過から整列法を当てる練習</title>
 <meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14161f" media="(prefers-color-scheme: dark)">
-<meta name="description" content="途中まで進んだ配列を見て、バブル・選択・挿入・クイック・マージのどれかを当てる練習ができます。答えたあとに、その配列までの動きと擬似コードの行を再生して確かめられます。問題は毎回ランダムに作られます。">
+<meta name="description" content="途中まで進んだ配列を見て、バブル・選択・挿入・クイック・マージのどれかを当てる練習ができます。答えたあとに、その配列までの動きと疑似コードの行を再生して確かめられます。問題は毎回ランダムに作られます。">
 <link rel="canonical" href="https://r38k51.github.io/hands-on-sorting/ja/">
 <link rel="alternate" hreflang="en" href="https://r38k51.github.io/hands-on-sorting/">
 <link rel="alternate" hreflang="ja" href="https://r38k51.github.io/hands-on-sorting/ja/">
@@ -88,7 +88,7 @@
 <h2 id="defs-title">区切りの定義</h2>
 <details class="fold">
 <summary>5つの手法の「1回」の数え方</summary>
-<div class="def"><p class="def-name"><strong>バブルソート</strong></p><p>「1回」＝左端から右へ、隣どうしを順に比べて、左が大きければ入れ替えながら進む1往復分（比べる範囲は、確定した右端を除く）。1回ごとに、その回の最大値が右端に確定する。入れ替えが1度も起きなくても、回数は進む（早く終わる工夫はしない）。</p></div>
+<div class="def"><p class="def-name"><strong>バブルソート</strong></p><p>「1回」＝左端から右へ、隣どうしを順に比べて、左が大きければ入れ替えながら進む1巡分（比べる範囲は、確定した右端を除く）。1回ごとに、その回の最大値が右端に確定する。入れ替えが1度も起きなくても、回数は進む（早く終わる工夫はしない）。</p></div>
 <div class="def"><p class="def-name"><strong>選択ソート</strong></p><p>「1回」＝まだ確定していない範囲から最小値を探し、その範囲の左端と入れ替えるまで。最小値がすでに左端にあるときも、入れ替えは起きないが1回と数える。1回ごとに、左端から1つずつ確定する。</p></div>
 <div class="def"><p class="def-name"><strong>挿入ソート</strong></p><p>「1回」＝左から2番目以降の値を1つ取り、その左にある整列済みの部分の正しい位置へ入れるまで。1回目は2番目の値を入れる。k 回目の後、左の k＋1 個が整列済みになる。</p></div>
 <div class="def"><p class="def-name"><strong>クイックソート</strong></p><p>基準は区間の右端の値。基準より小さい値を左に集め、基準を小さい組と大きい組の間に置くまでが「1回」。区間が1個以下なら何もせず、数えない。左の区間を先に処理する。試験では方式が違うことがあるので、問題文の指定に従う。</p></div>
@@ -98,7 +98,7 @@
 
 <section class="block wide" id="about" aria-labelledby="about-title">
 <h2 id="about-title">このページについて</h2>
-<p>問題と疑似コードは、このページ用に作った自作です。過去問の転載ではありません。問題は開くたびに乱数で作られます。</p>
+<p>問題と疑似コードは、このページのために作ったものです。過去問の転載ではありません。問題は開くたびに乱数で作られます。</p>
 <p class="exam-note">基本情報技術者試験などの整列の問題を想定していますが、公式の教材ではなく、IPA（情報処理推進機構）とは関係ありません。「1回」の数え方や、クイックソートの方式は、試験の問題と違うことがあります。問題文の指定に従ってください。</p>
 <p>ソートをすでに理解している人や、計算量・速さの比較を見たい人向けではありません。</p>
 <p><a href="https://github.com/R38K51/hands-on-sorting" rel="noopener noreferrer">ソースコード（GitHub）</a></p>
